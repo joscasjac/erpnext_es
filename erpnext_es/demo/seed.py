@@ -31,6 +31,17 @@ STEPS = [
 	"hr",
 	"crm",
 	"apps",
+	# second part (extras.py): the rest of the Nov 27 walkthrough
+	"pos_extras",
+	"inventory_extras",
+	"manufacturing_extras",
+	"quality_extras",
+	"sales_extras",
+	"accounting_extras",
+	"crm_extras",
+	"projects",
+	"hr_extras",
+	"vista",
 	"finish",
 ]
 
@@ -102,7 +113,12 @@ def run_now(steps=None, force=0):
 			continue
 		log(f"{step}: starting")
 		try:
-			globals()[f"step_{step}"]()
+			fn = globals().get(f"step_{step}")
+			if not fn:
+				from erpnext_es.demo import extras
+
+				fn = getattr(extras, f"step_{step}")
+			fn()
 			frappe.db.set_default(DONE_PREFIX + step, nowdate())
 			frappe.db.commit()
 			log(f"{step}: done")
@@ -189,6 +205,10 @@ def nit(seed_text):
 	total = sum(int(d) * w for w, d in enumerate(reversed(body), start=2))
 	check = (11 - total % 11) % 11
 	return body + ("K" if check == 10 else str(check))
+
+
+def _ean_next():
+	return ean13(500 + frappe.db.count("Item Barcode"))
 
 
 def ean13(n):
@@ -293,7 +313,9 @@ def step_setup():
 	for doctype, values in {
 		"System Settings": {"language": "es", "country": "Guatemala", "time_zone": "America/Guatemala",
 			"currency": "GTQ", "date_format": "dd-mm-yyyy", "number_format": "#,###.##", "float_precision": 3},
-		"Stock Settings": {"allow_negative_stock": 0, "show_barcode_field": 1, "valuation_method": "Moving Average"},
+		"Stock Settings": {"allow_negative_stock": 0, "show_barcode_field": 1, "valuation_method": "FIFO",
+			"auto_create_serial_and_batch_bundle_for_outward": 1, "pick_serial_and_batch_based_on": "FIFO",
+			"enable_serial_and_batch_no_for_item": 1},
 		"Selling Settings": {"so_required": "No", "dn_required": "No", "allow_multiple_items": 1},
 		"Buying Settings": {"po_required": "No", "pr_required": "No"},
 		"Accounts Settings": {"over_billing_allowance": 0},
@@ -376,6 +398,7 @@ POS_PROFILES = {"Caja Tienda Zona 1": "Tienda Zona 1", "Caja Tienda Mixco": "Tie
 
 def step_masters():
 	_roles_and_users()
+	_cost_centers()
 	_warehouses()
 	_uoms_and_groups()
 	_price_lists()
@@ -399,6 +422,22 @@ def _roles_and_users():
 			if frappe.db.exists("Role", role):
 				user.append("roles", {"role": role})
 		user.insert(ignore_permissions=True)
+
+
+STORE_CC = {"Tienda Zona 1": "Tienda Zona 1", "Tienda Mixco": "Tienda Mixco", "Bodega Central": "Bodega y distribución"}
+
+
+def _cost_centers():
+	main = company("main")
+	root = frappe.db.get_value("Cost Center", {"company": main, "is_group": 1}, "name", order_by="lft asc")
+	for cc in STORE_CC.values():
+		if not frappe.db.exists("Cost Center", f"{cc} - {abbr('main')}"):
+			make("Cost Center", {"cost_center_name": cc, "company": main, "parent_cost_center": root, "is_group": 0})
+
+
+def store_cc(store):
+	name = f"{STORE_CC.get(store, store)} - {abbr('main')}"
+	return name if frappe.db.exists("Cost Center", name) else cost_center()
 
 
 def sales_users():
@@ -507,6 +546,8 @@ def _items():
 	all_items = [(c, n, g, u, cost, price, w, s) for c, n, g, u, cost, price, w, s in D.ITEMS]
 	code, name, group, uom, price, _bom = D.MANUFACTURED
 	all_items.append((code, name, group, uom, 0, price, 0, None))
+	for brand in set(D.BRANDS.values()):
+		make("Brand", {"brand": brand}, name=brand)
 	for i, (code, name, group, uom, cost, price, _w, supplier) in enumerate(all_items, start=1):
 		if not frappe.db.exists("Item", code):
 			item = frappe.new_doc("Item")
@@ -517,7 +558,7 @@ def _items():
 				"barcodes": [{"barcode": ean13(i), "barcode_type": "EAN"}],
 				"item_defaults": [{"company": main, "default_warehouse": wh("Bodega Central"),
 					"default_price_list": PRICE_RETAIL}],
-				"is_purchase_item": 1 if supplier else 0, "is_sales_item": 1,
+				"is_purchase_item": 1 if supplier else 0, "is_sales_item": 1, "brand": D.BRANDS.get(supplier),
 			})
 			item.insert(ignore_permissions=True)
 		image = _item_image(code, name, group)
@@ -538,7 +579,7 @@ def _bundles_and_promotions():
 	for i, (code, name, price, parts) in enumerate(D.BUNDLES, start=90):
 		if not frappe.db.exists("Item", code):
 			item = frappe.new_doc("Item")
-			_set_known(item, {"item_code": code, "item_name": name, "item_group": "Kits", "stock_uom": "Unidad",
+			_set_known(item, {"item_code": code, "item_name": name, "item_group": "Kits", "stock_uom": "Unidad", "brand": "El Martillo",
 				"is_stock_item": 0, "description": name, "barcodes": [{"barcode": ean13(i), "barcode_type": "EAN"}]})
 			item.insert(ignore_permissions=True)
 		frappe.db.set_value("Item", code, "image", _item_image(code, name, "Kits"), update_modified=False)
@@ -647,12 +688,13 @@ def _pos_profiles():
 			"warehouse": wh(warehouse), "selling_price_list": PRICE_RETAIL, "update_stock": 1,
 			"write_off_account": frappe.get_cached_value("Company", main, "write_off_account")
 				or frappe.get_cached_value("Company", main, "round_off_account"),
-			"write_off_cost_center": cost_center(), "cost_center": cost_center(),
+			"write_off_cost_center": store_cc(warehouse), "cost_center": store_cc(warehouse),
 			"taxes_and_charges": first("Sales Taxes and Charges Template", {"company": main, "is_default": 1}),
 			"payments": [{"mode_of_payment": MOP_CASH, "default": 1}, {"mode_of_payment": MOP_CARD},
 				{"mode_of_payment": MOP_TRANSFER}],
 			"applicable_for_users": [{"user": "Administrator", "default": int(n == 0)}]
-				+ [{"user": u, "default": int(n == 0)} for u in sales_users()],
+				+ [{"user": u, "default": int(n == 0)} for u in sales_users()]
+				+ [{"user": D.CASHIERS[profile], "default": 1}],
 			"item_groups": [], "write_off_limit": 1,
 		})
 
@@ -839,9 +881,12 @@ def _pos_sale(day, time, store, stock, r):
 	si.update_stock = 1
 	si.set_warehouse = warehouse
 	si.selling_price_list = PRICE_RETAIL
-	si.cost_center = cost_center()
+	si.cost_center = store_cc(store)
+	si.owner = D.CASHIERS.get(profile, "Administrator")
 	for code, qty in lines.items():
-		si.append("items", _sell_row(code, qty, warehouse, PRICE_RETAIL, day))
+		row = _sell_row(code, qty, warehouse, PRICE_RETAIL, day)
+		row["cost_center"] = store_cc(store)
+		si.append("items", row)
 	si.set_missing_values()
 	_taxes(si, "Sales Taxes and Charges Template", True)
 	si.set("payments", [])
@@ -1398,7 +1443,7 @@ def _recruiting():
 		sp.department = dept("Ventas")
 		sp.from_date = add_days(today(), 1)
 		sp.to_date = date(today().year + 1, 6, 30)
-		for des, total, cost in (("Vendedor", current["Vendedor"] + 2, 5200), ("Cajero", current["Cajero"] + 1, 4800),
+		for des, total, cost in (("Vendedor", current["Vendedor"] + 2, 5200), ("Cajero", 5, 4800),
 				("Bodeguero", current["Bodeguero"] + 1, 4600)):
 			sp.append("staffing_details", {"designation": des, "number_of_positions": total,
 				"estimated_cost_per_position": cost, "current_count": current[des], "vacancies": total - current[des]})
@@ -1551,39 +1596,72 @@ def _reservas():
 	hours = [{"weekday": d, "from_time": "08:00:00", "to_time": "17:00:00"} for d in
 		("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")] + [{"weekday": "Saturday", "from_time": "08:00:00", "to_time": "13:00:00"}]
 	schedule = make("Booking Schedule", {"schedule_name": "Horario de tienda", "hours": hours}, name="Horario de tienda").name
-	people = [("Luis Ajú (asesor de proyectos)", "Person"), ("Paola Juárez (Tienda Mixco)", "Person"), ("Mesa de corte de madera", "Equipment"),
-		("Máquina mezcladora de pintura", "Equipment")]
-	for name, kind in people:
-		make("Booking Resource", {"resource_name": name, "resource_type": kind, "schedule": schedule, "hours": hours, "capacity": 1}, name=name)
-	group = make("Booking Group", {"group_name": "Servicios de ferretería"}, filters={"name": "Servicios de ferretería"}).name if frappe.db.exists("DocType", "Booking Group") else None
+	luis, paola, pedro = "Luis Ajú (asesor de proyectos)", "Paola Juárez (Tienda Mixco)", "Pedro Xol (técnico)"
+	saw, mixer, room = "Mesa de corte de madera", "Máquina mezcladora de pintura", "Sala de capacitación"
+	for name, kind, cap in [(luis, "Person", 1), (paola, "Person", 1), (pedro, "Person", 1), (saw, "Equipment", 1),
+			(mixer, "Equipment", 1), (room, "Room", 12)]:
+		make("Booking Resource", {"resource_name": name, "resource_type": kind, "schedule": schedule, "hours": hours,
+			"capacity": cap}, name=name)
+	group = None
+	if frappe.db.exists("DocType", "Booking Group"):
+		group = make("Booking Group", {"group_name": "Servicios de ferretería",
+			"description": "Asesoría, cortes, mezcla de pintura, visitas técnicas y talleres."}, name="Servicios de ferretería").name
+	questions = [{"label": "¿Qué tipo de proyecto es?", "fieldtype": "Select", "options": "Baño\nCocina\nTecho\nInstalación eléctrica\nOtro", "reqd": 1, "key": "proyecto"},
+		{"label": "Medidas aproximadas (m²)", "fieldtype": "Int", "key": "metros"},
+		{"label": "Dirección de la obra", "fieldtype": "Small Text", "key": "direccion"}]
+	# name, minutes, price, payment, staff, assignment, capacity, approval, buffer, photo, description, color
 	services = [
-		("Asesoría de proyecto de remodelación", 60, 0, "Nothing", [people[0][0]], "Un asesor revisa contigo planos, materiales y presupuesto de tu remodelación.", "#c2410c"),
-		("Corte de madera a la medida", 30, 25, "Nothing", [people[2][0]], "Trae tus medidas y cortamos tablero o madera mientras esperas.", "#57534e"),
-		("Mezcla de pintura personalizada", 15, 0, "Nothing", [people[3][0]], "Igualamos el color de tu muestra en pintura látex o esmalte.", "#be185d"),
-		("Visita técnica para instalación de calentador", 120, 350, "A deposit", [people[1][0]], "Un técnico visita tu casa, revisa la instalación y deja el calentador funcionando.", "#0e7490"),
+		("Asesoría de proyecto de remodelación", 60, 0, "Nothing", [luis, paola], "Round robin", 1, 0, 15, "store/store-2.jpg",
+			"Un asesor revisa contigo planos, materiales y presupuesto de tu remodelación.", "#c2410c"),
+		("Corte de madera a la medida", 30, 25, "The full price", [saw], "First available", 1, 0, 10, "items/fer-008.jpg",
+			"Trae tus medidas y cortamos tablero o madera mientras esperas.", "#57534e"),
+		("Mezcla de pintura personalizada", 15, 0, "Nothing", [mixer], "First available", 1, 0, 5, "items/fer-030.jpg",
+			"Igualamos el color de tu muestra en pintura látex o esmalte.", "#be185d"),
+		("Visita técnica para instalación de calentador", 120, 350, "A deposit", [pedro, luis], "Everyone together", 1, 1, 30, "items/fer-021.jpg",
+			"Un técnico y un asesor visitan tu casa, revisan la instalación y dejan el calentador funcionando. Confirmamos la visita por teléfono.", "#0e7490"),
+		("Taller de pintura decorativa (sábados)", 90, 50, "The full price", [room], "First available", 10, 0, 0, "items/fer-033.jpg",
+			"Taller en grupo de hasta 10 personas: técnicas de rodillo, brocha y texturas.", "#7c3aed"),
 	]
-	for name, minutes, price, rule, staff, desc, color in services:
-		make("Booking Service", {"service_name": name, "duration_minutes": minutes, "price": price, "currency": "GTQ",
+	for name, minutes, price, rule, staff, assign, cap, approval, buffer, pic, desc, color in services:
+		if frappe.db.exists("Booking Service", name):
+			continue
+		svc = make("Booking Service", {"service_name": name, "duration_minutes": minutes, "price": price, "currency": "GTQ",
 			"payment_rule": rule, "deposit_percent": 50, "description": desc, "color": color, "group": group,
-			"staff": [{"resource": s} for s in staff], "location_type": "In person",
-			"location": "Ferretería El Martillo, Tienda Zona 1", "cancellation_hours": 24}, name=name)
+			"staff": [{"resource": r} for r in staff], "assignment": assign, "capacity": cap, "requires_approval": approval,
+			"buffer_minutes": buffer, "location_type": "In person", "location": "Ferretería El Martillo, Tienda Zona 1",
+			"cancellation_hours": 24, "min_notice_minutes": 120, "max_days_ahead": 45,
+			"questions": questions if name.startswith(("Asesoría", "Visita")) else []}, name=name)
+		cover = photo(pic, "Booking Service", svc.name, "cover_image")
+		if cover:
+			frappe.db.set_value("Booking Service", svc.name, "cover_image", cover, update_modified=False)
 	if frappe.db.count("Booking") >= 8:
 		return
 	customers = [c[0] for c in D.CUSTOMERS if c[1] == "Individual"] + ["Hotel Casa Antigua", "Condominio Las Flores"]
-	for n in range(14):
+	slots = {}
+	for n in range(18):
 		svc = services[n % len(services)]
-		day = add_days(today(), n - 8)
-		if getdate(day).weekday() == 6:
-			day = add_days(day, 1)
-		starts = f"{day} {9 + (n % 6):02d}:{'30' if n % 2 else '00'}:00"
+		day = getdate(add_days(today(), n - 9))
+		if day.weekday() == 6:
+			day = getdate(add_days(day, 1))
+		resource = svc[4][n % len(svc[4])] if svc[5] != "Everyone together" else svc[4][0]
+		hour = 9 + (n % 5) * 1
+		key = (resource, day, hour)
+		while key in slots:
+			hour += 2
+			key = (resource, day, hour)
+		slots[key] = 1
+		starts = f"{day} {hour:02d}:{'30' if n % 2 else '00'}:00"
 		customer = customers[n % len(customers)]
+		status = "Completed" if day < today() else ("Pending" if svc[7] else "Confirmed")
 		b = frappe.new_doc("Booking")
-		_set_known(b, {"service": svc[0], "resource": svc[4][0], "starts_on": starts, "duration_minutes": svc[1],
+		_set_known(b, {"service": svc[0], "resource": resource, "starts_on": starts, "duration_minutes": svc[1],
+			"team": [{"resource": r} for r in svc[4][1:]] if svc[5] == "Everyone together" else [],
 			"customer_name": customer, "customer": customer if frappe.db.exists("Customer", customer) else None,
 			"phone": phone(customer), "email": f"{slug(customer)}@demo.questflows.com", "language": "es",
-			"status": "Completed" if getdate(day) < today() else "Confirmed", "source": "Booking page" if n % 3 else "Desk",
-			"amount_total": svc[2], "amount_due": 0, "currency": "GTQ", "paid": 1 if svc[2] else 0,
-			"notes": ["Baño de 2x3 metros", "Tablero MDF 15 mm, 8 cortes", "Muestra de color en una cerámica", "Calentador de paso a gas", ""][n % 5]})
+			"status": status, "source": "Booking page" if n % 3 else "Desk",
+			"amount_total": svc[2], "amount_due": 0 if status == "Completed" else (svc[2] / 2 if svc[3] == "A deposit" else 0),
+			"currency": "GTQ", "paid": 1 if svc[2] and status == "Completed" else 0,
+			"notes": ["Baño de 2x3 metros", "Tablero MDF 15 mm, 8 cortes", "Muestra de color en una cerámica", "Calentador de paso a gas", "Viene con su hija", ""][n % 6]})
 		b.flags.from_flow = True
 		b.insert(ignore_permissions=True)
 	frappe.db.sql("update tabBooking set status='Cancelled', cancel_reason='El cliente reprogramó por lluvia' where name=(select name from (select name from tabBooking where status='Confirmed' order by starts_on desc limit 1) t)")
@@ -1630,22 +1708,30 @@ def _reviews():
 			"skip_reason": "Cliente pidió no recibir mensajes" if status == "Skipped" else None})
 
 
+BUSINESS_INFO = """Ferretería El Martillo (Grupo El Martillo, Guatemala).
+Tiendas: Zona 1 (6a. avenida 12-40, zona 1) y Mixco (Calzada San Juan 25-10, zona 4 de Mixco). Bodega Central en zona 12.
+Horario: lunes a viernes 7:30 a 18:00, sábado 7:30 a 13:00, domingo cerrado (Mixco abre domingo 8:00 a 12:00).
+Entregas a domicilio: gratis en la capital en compras desde Q1,500; Mixco y Villa Nueva Q50; mismo día si se pide antes de las 11:00.
+Devoluciones: 30 días con factura, producto sin usar y en su empaque; cemento y pintura mezclada no tienen devolución.
+Crédito: empresas con 6 meses de historial pueden pedir crédito a 30 días (aprueba contabilidad).
+Mayoreo: Distribuidora El Martillo atiende constructoras con precio de mayoreo."""
+
+
 def _ai_employee():
 	name = "Sofía"
 	if frappe.db.exists("AI Employee", name):
 		return
-	job = "Purchasing and inventory clerk" if frappe.db.exists("AI Job", "Purchasing and inventory clerk") else first("AI Job")
+	job = next((j for j in ("Lead qualifier", "Receptionist", "Purchasing and inventory clerk") if frappe.db.exists("AI Job", j)), None) or first("AI Job")
 	if not job:
 		log("apps: no AI Job records, AI employee skipped")
 		return
-	supervisor = D.USERS[2][0]
-	make("AI Employee", {"employee_name": name, "job_title": "Asistente de compras e inventario", "job": job,
-		"supervisor": supervisor, "company": company("main"), "enabled": 1, "setup_done": 1, "avatar_color": "#c2410c",
-		"job_summary": "Vigila existencias, propone órdenes de compra y compara cotizaciones de proveedores.",
-		"instructions": "Trabajas para Ferretería El Martillo (Guatemala). Responde siempre en español.\n"
-			"- Cada lunes revisa artículos bajo el mínimo en Bodega Central y propone órdenes de compra como borrador.\n"
-			"- Compara cotizaciones de proveedores por precio y tiempo de entrega antes de recomendar.\n"
-			"- Nunca apruebes órdenes de compra: las aprobaciones siguen el flujo por montos (Q10,000 / Q50,000 / Q100,000).",
+	make("AI Employee", {"employee_name": name, "job_title": "Asistente comercial", "job": job,
+		"supervisor": D.USERS[0][0], "company": company("main"), "enabled": 1, "setup_done": 1, "avatar_color": "#c2410c",
+		"job_summary": "Atiende prospectos nuevos, los califica y deja una nota con lo que necesitan.",
+		"instructions": "Trabajas para Ferretería El Martillo. Responde siempre en español de Guatemala, de usted, cálida y breve.\n"
+			"- Califica cada prospecto nuevo: tipo de obra, volumen, plazo y si es empresa (crédito) o persona.\n"
+			"- Deja una nota en el prospecto y propón la siguiente tarea al vendedor asignado.\n"
+			"- No prometas descuentos: los descuentos mayores al 5% los aprueba el gerente de tienda.\n\n" + BUSINESS_INFO,
 		"daily_limit": 40, "approval_mode": "Ask"})
 
 
@@ -1665,3 +1751,6 @@ def step_finish():
 		for dt in ("Item", "Customer", "Sales Invoice", "Purchase Invoice", "Payment Entry", "Employee", "CRM Lead", "CRM Deal")
 		if frappe.db.exists("DocType", dt)}
 	log(f"finish: {counts}")
+	failed = frappe.db.get_default("qf_demo_seed_failed_parts")
+	if failed and failed != "[]":
+		log(f"finish: parts that could not be seeded: {failed}")

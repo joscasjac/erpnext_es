@@ -156,7 +156,17 @@ USERS = [
 	("paola.juarez@demo.questflows.com", "Paola", "Juárez", ["Sales Manager", "Stock User", "Gerente de Operaciones"]),
 	("ricardo.monterroso@demo.questflows.com", "Ricardo", "Monterroso", ["System Manager", "Accounts Manager", "Gerente General", "HR Manager"]),
 	("silvia.cifuentes@demo.questflows.com", "Silvia", "Cifuentes", ["Accounts Manager", "Accounts User", "Director Financiero"]),
+	("andrea.sic@demo.questflows.com", "Andrea", "Sic", ["Sales User", "Stock User"]),
+	("rosa.tzul@demo.questflows.com", "Rosa", "Tzul", ["Sales User", "Stock User"]),
+	("karla.estrada@demo.questflows.com", "Karla", "Estrada", ["HR User", "HR Manager", "Projects User"]),
 ]
+
+# Cashier per register: POS profile -> user email
+CASHIERS = {"Caja Tienda Zona 1": "andrea.sic@demo.questflows.com", "Caja Tienda Mixco": "rosa.tzul@demo.questflows.com"}
+
+# Made-up brands per supplier key (Vista shows revenue by brand)
+BRANDS = {"herr": "Herramax", "imp": "Fijatodo", "plas": "Tubomax", "elec": "Lumina", "pint": "Volcán",
+	"cem": "Pacífico", "acero": "Acerosa", None: "El Martillo"}
 
 # Purchase order approval tiers (grand total in GTQ): state, role, upper limit
 PO_TIERS = [
