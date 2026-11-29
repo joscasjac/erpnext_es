@@ -92,6 +92,17 @@ No bench needed. They check that every entry is translated, keeps its placeholde
 - Strings that ERPNext does not mark for translation stay in English. That has to be fixed in ERPNext itself.
 - HRMS, Frappe CRM, Helpdesk and other apps are not covered, except where they share an English string with ERPNext.
 
+## Demo data (demo sites only)
+
+`erpnext_es/demo/` fills a fresh site with a made-up Guatemalan hardware store chain, Grupo El Martillo, so every module can be shown in Spanish with real-looking data. It runs the setup wizard and creates a parent company with three companies under it, plus warehouses (including a quarantine warehouse), about 45 items with photos, barcodes and prices, two product bundles, promotions, customers, suppliers and four months of POS and credit sales with purchases, transfers and payments. It also adds inter-company sales, supplier quotations, purchase orders that need approval at Q10,000, Q50,000 and Q100,000, a BOM with work orders, quality inspections, 15 employees with one payroll run, a staffing plan and job applicants, Frappe CRM leads, deals and tasks, Reservas services and bookings, Reseñas reviews, and one AI employee.
+
+It refuses to run unless the site allows it:
+
+- `bench --site <site> set-config questflows_demo_seed 1`, then `bench --site <site> execute erpnext_es.demo.seed.run_now`; or
+- as Administrator in the browser console: `frappe.call("erpnext_es.demo.seed.start", {confirm_site: "<site name>"})`. Check progress with `frappe.call("erpnext_es.demo.seed.status")`.
+
+Running it again is safe: finished steps are skipped, and the sales history continues from the last finished day. Product and staff photos come from Wikimedia Commons; authors and licenses are in `erpnext_es/public/demo/CREDITS.md`.
+
 ## Contributing
 
 Corrections are welcome. Edit `erpnext_es/locale/es.po` following [GLOSSARY.md](GLOSSARY.md), keep the `#. ERPNext:` line, run the tests and open a pull request.
