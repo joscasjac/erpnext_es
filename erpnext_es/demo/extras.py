@@ -1199,6 +1199,8 @@ def _vista():
 		except Exception:
 			frappe.clear_last_message()
 			log(f"  vista starter {starter} not created: {frappe.get_traceback().strip().splitlines()[-1][:200]}")
+	for name in frappe.get_all("Vista Dashboard", filters={"is_published": 0}, pluck="name"):
+		frappe.db.set_value("Vista Dashboard", name, "is_published", 1)
 	slug = made.get("retail") or made.get("executive") or first("Vista Dashboard")
 	if slug and not frappe.db.exists("Vista Report Schedule", {"dashboard": slug}):
 		from vista import schedules
