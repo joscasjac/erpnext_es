@@ -43,6 +43,7 @@ from erpnext_es.demo.seed import (
 	store_cc,
 	today,
 	wh,
+	wh_cc,
 )
 
 FAILED_KEY = "qf_demo_seed_failed_parts"
@@ -129,9 +130,10 @@ def sell(customer, day, rows, warehouse=None, price_list=PRICE_RETAIL, key="main
 	si.update_stock = 1
 	si.set_warehouse = warehouse
 	si.selling_price_list = price_list
-	si.cost_center = cost_center(key)
+	si.cost_center = extra.pop("cost_center", None) or wh_cc(warehouse, key)
 	for code, qty, rate in rows:
-		si.append("items", {"item_code": code, "qty": qty, "rate": rate, "price_list_rate": rate, "warehouse": warehouse})
+		si.append("items", {"item_code": code, "qty": qty, "rate": rate, "price_list_rate": rate, "warehouse": warehouse,
+			"cost_center": si.cost_center})
 	si.update(extra)
 	si.set_missing_values()
 	_taxes(si, "Sales Taxes and Charges Template")
@@ -806,20 +808,25 @@ def _sales_chain():
 			continue
 		if stage == "quoted":
 			continue
+		bodega_cc = wh_cc(wh("Bodega Central"))
 		so = frappe.get_doc(make_sales_order(q.name))
 		so.transaction_date = add_days(today(), -ago + 1)
 		so.delivery_date = add_days(today(), -ago + 6)
+		so.cost_center = bodega_cc
 		for row in so.items:
 			row.delivery_date = so.delivery_date
 			row.warehouse = wh("Bodega Central")
+			row.cost_center = bodega_cc
 		so.insert(ignore_permissions=True)
 		so.submit()
 		if stage == "ordered":
 			continue
 		dn = frappe.get_doc(make_delivery_note(so.name))
 		posted(dn, add_days(today(), -ago + 3), "10:00:00")
+		dn.cost_center = bodega_cc
 		for row in dn.items:
 			row.warehouse = wh("Bodega Central")
+			row.cost_center = bodega_cc
 		dn.insert(ignore_permissions=True)
 		dn.submit()
 		if stage == "delivered":
@@ -827,6 +834,9 @@ def _sales_chain():
 		si = frappe.get_doc(make_sales_invoice(dn.name))
 		posted(si, add_days(today(), -ago + 3), "15:00:00")
 		si.due_date = add_days(si.posting_date, 30)
+		si.cost_center = bodega_cc
+		for row in si.items:
+			row.cost_center = bodega_cc
 		si.insert(ignore_permissions=True)
 		si.submit()
 		_pay("Sales Invoice", si.name, add_days(today(), -1))
@@ -935,9 +945,11 @@ def _usd():
 	si.due_date = add_days(today(), 20)
 	si.update_stock = 1
 	si.set_warehouse = wh("Bodega Central")
+	si.cost_center = wh_cc(wh("Bodega Central"))
 	export = frappe.db.get_value("Sales Taxes and Charges Template", {"company": main, "title": ["like", "Exento%"]})
 	for code, qty, usd in (("FER-009", 6, 92.0), ("FER-040", 20, 13.5)):
-		si.append("items", {"item_code": code, "qty": qty, "rate": usd, "warehouse": wh("Bodega Central")})
+		si.append("items", {"item_code": code, "qty": qty, "rate": usd, "warehouse": wh("Bodega Central"),
+			"cost_center": si.cost_center})
 	si.set_missing_values()
 	if export:
 		from erpnext.controllers.accounts_controller import get_taxes_and_charges
@@ -1017,6 +1029,7 @@ INDUSTRIES = ["Construcción", "Restaurantes", "Tecnología (gerentes de TI)", "
 
 def step_crm_extras():
 	part("industry segments and customer links", _crm_segments)
+	part("dormant customers", _dormant_customers)
 
 
 def _crm_segments():
@@ -1053,6 +1066,154 @@ def _crm_segments():
 		["name", "organization"], as_dict=True)
 	if won and frappe.get_meta("CRM Deal").has_field("erpnext_customer") and frappe.db.exists("Customer", won.organization):
 		frappe.db.set_value("CRM Deal", won.name, "erpnext_customer", won.organization, update_modified=False)
+
+
+# Customers who used to buy on a regular rhythm and stopped, so a "reactivate dormant customers" campaign
+# (CRM Purchases audience: not bought in 90 days, or the At risk / Lost segments) has people to reach.
+# CRM Purchases rules (default settings): Lost = no purchase in 365 days; At risk = more than
+# max(2 x usual interval, 45) days since the last purchase. So the At risk ones last bought 4-10 months
+# ago and the Lost ones a little over a year ago. Two have no lead or deal on purpose: the campaign
+# page lists them as "left out: no lead or deal".
+# name, type, city, contact (first, last), with NIT, every (days), purchases, last bought (days ago), CRM, items
+DORMANT = [
+	("Constructora Hermanos Coc, S.A.", "Company", "Chimaltenango", ("Esteban", "Coc"), True, 30, 6, 125, "deal",
+		[("FER-035", 60), ("FER-036", 90), ("FER-038", 12)]),
+	("Ferretería San Cristóbal", "Company", "Mixco", ("Marta", "Yax"), True, 21, 8, 150, "lead",
+		[("FER-014", 24), ("FER-016", 40), ("FER-019", 30), ("FER-024", 100)]),
+	("Administración Condominio Bosques de San Nicolás", "Company", "Mixco", ("Gloria", "Monzón"), True, 45, 5, 200, "lead",
+		[("FER-030", 6), ("FER-026", 10), ("FER-020", 2)]),
+	("Mario Tzoc", "Individual", "Villa Nueva", ("Mario", "Tzoc"), False, 28, 5, 240, "lead",
+		[("FER-024", 50), ("FER-025", 8), ("FER-001", 1)]),
+	("Electricidad y Plomería Ruano", "Company", "Guatemala", ("Rodrigo", "Ruano"), True, 35, 5, 290, None,
+		[("FER-021", 4), ("FER-022", 4), ("FER-016", 20)]),
+	("Distribuidora de Materiales Santa Fe", "Company", "Cobán", ("Héctor", "Caal"), True, 30, 6, 400, "deal",
+		[("FER-035", 80), ("FER-036", 120), ("FER-017", 10)]),
+	("Sandra Xicará", "Individual", "Antigua Guatemala", ("Sandra", "Xicará"), False, 40, 4, 380, "lead",
+		[("FER-030", 4), ("FER-033", 2), ("FER-032", 3)]),
+	("Remodelaciones Galindo", "Company", "San Lucas Sacatepéquez", ("Óscar", "Galindo"), True, 30, 5, 420, None,
+		[("FER-038", 10), ("FER-028", 12), ("FER-024", 60)]),
+]
+
+
+def _dormant_mail(name, ctype):
+	return f"compras@{slug(name)}.demo.questflows.com" if ctype == "Company" else f"{slug(name)}@demo.questflows.com"
+
+
+def _dormant_customers():
+	from erpnext_es.demo.seed import CG_COMPANY, CG_PERSON, CITY_TERRITORY, ensure_fiscal_years
+
+	oldest = max(row[7] + row[5] * (row[6] - 1) for row in DORMANT) + 10
+	ensure_fiscal_years(add_days(today(), -oldest), today())
+	for name, ctype, city, (fn, ln), with_nit, every, count, last_ago, crm, lines in DORMANT:
+		if not frappe.db.exists("Customer", name):
+			make("Customer", {"customer_name": name, "customer_type": ctype,
+				"customer_group": CG_COMPANY if ctype == "Company" else CG_PERSON,
+				"territory": CITY_TERRITORY.get(city, "Ciudad de Guatemala"),
+				"tax_id": nit(name) if with_nit else None}, name=name)
+		mail = _dormant_mail(name, ctype)
+		_address("Customer", name, city, phone(name), mail)
+		_contact("Customer", name, fn, ln, phone(name + "m"), mail)
+		if not frappe.db.exists("Sales Invoice", {"customer": name, "docstatus": 1}):
+			_dormant_invoices(name, every, count, last_ago, lines)
+		if crm:
+			_dormant_crm(name, ctype, fn, ln, mail, crm)
+	# their purchase stats (segment, last purchase) now, with CRM Purchases' own calculation
+	if "crm_purchases" in frappe.get_installed_apps():
+		from crm_purchases import stats
+
+		for row in DORMANT:
+			stats.recompute(row[0])
+
+
+def _dormant_invoices(customer, every, count, last_ago, lines):
+	r = rng("dormant" + customer)
+	for k in range(count):
+		# a steady rhythm (a couple of days early or late), the last purchase exactly last_ago days back
+		jitter = 0 if k == count - 1 else r.randint(-2, 2)
+		day = add_days(today(), -(last_ago + every * (count - 1 - k)) + jitter)
+		rows = [(code, max(1, round(qty * r.uniform(0.7, 1.3))), _rate(code) or _rate(code, PRICE_RETAIL))
+			for code, qty in lines]
+		si = sell(customer, day, rows, price_list=PRICE_WHOLESALE, time="10:30:00", update_stock=0,
+			remarks="Compra de obra, entregada desde Bodega Central")
+		_pay("Sales Invoice", si.name, add_days(day, r.randint(5, 20)), MOP_TRANSFER)
+
+
+def _dormant_crm(customer, ctype, fn, ln, mail, kind):
+	if "crm" not in frappe.get_installed_apps():
+		return
+	from erpnext_es.demo.seed import sales_users
+
+	owners = sales_users()
+	owner = owners[len(customer) % len(owners)] if owners else None
+	mobile = phone(customer + "m")
+	org = customer if ctype == "Company" else None
+	if org:
+		make("CRM Organization", {"organization_name": org, "currency": "GTQ",
+			"website": f"https://{slug(org)}.demo.questflows.com"}, name=org)
+	if kind == "lead":
+		status = "Nurture" if frappe.db.exists("CRM Lead Status", "Nurture") else None
+		make("CRM Lead", {"first_name": fn, "last_name": ln, "email": mail, "mobile_no": mobile,
+			"organization": org, "job_title": "Propietario" if ctype == "Individual" else "Encargado de compras",
+			"status": status, "lead_owner": owner, "lead_temperature": "Cold",
+			"company_description": "Cliente que compraba seguido y dejó de comprar."},
+			filters={"email": mail})
+		return
+	if frappe.db.exists("CRM Deal", {"organization": org}):
+		return
+	status = "Qualification" if frappe.db.exists("CRM Deal Status", "Qualification") else None
+	deal = make("CRM Deal", {"organization": org, "status": status, "deal_owner": owner, "currency": "GTQ",
+		"exchange_rate": 1, "first_name": fn, "last_name": ln, "email": mail, "mobile_no": mobile,
+		"next_step": "Llamar para reactivar: ofrecer precio de mayoreo en cemento y varilla"})
+	if frappe.get_meta("CRM Deal").has_field("erpnext_customer"):
+		frappe.db.set_value("CRM Deal", deal.name, "erpnext_customer", customer, update_modified=False)
+
+
+def dormant_summary():
+	names = [row[0] for row in DORMANT if frappe.db.exists("Customer", row[0])]
+	has_stats = frappe.get_meta("Customer").has_field("crmpu_segment")
+	campaigns = None
+	if "crm_purchases" in frappe.get_installed_apps():
+		from crm_purchases import campaigns
+	out = []
+	for name in names:
+		row = {"customer": name}
+		if has_stats:
+			row.update(frappe.db.get_value("Customer", name, ["crmpu_segment as segment",
+				"crmpu_last_purchase_date as last_purchase", "crmpu_purchase_count as purchases",
+				"crmpu_interval_days as every_days"], as_dict=True))
+		if campaigns:
+			cust = frappe.db.get_value("Customer", name, ["name", "customer_name", "tax_id", "mobile_no", "email_id",
+				*[f for f in ("crm_deal", "custom_crm_organization") if frappe.get_meta("Customer").has_field(f)]], as_dict=True)
+			match = campaigns.crm_record(cust)
+			row["crm"] = f"{match[0]} {match[1]} (via {match[2]})" if match else None
+		out.append(row)
+	return out
+
+
+@frappe.whitelist(methods=["POST"])
+def dormant_customers():
+	"""Add the dormant customers (At risk and Lost, with their old invoices and CRM leads or deals) on a
+	site seeded before they existed, and recalculate their purchase stats in CRM Purchases.
+
+	Safe to run again. System Manager only, and only on demo sites (same guard as the seed):
+	    bench --site <site> execute erpnext_es.demo.extras.dormant_customers
+	    POST /api/method/erpnext_es.demo.extras.dormant_customers   (as Administrator)"""
+	from erpnext_es.demo.seed import _guard
+
+	frappe.only_for("System Manager")
+	_guard()
+	user = frappe.session.user
+	frappe.set_user("Administrator")
+	frappe.flags.mute_emails = True
+	frappe.flags.in_demo_seed = True
+	try:
+		part("dormant customers", _dormant_customers)
+	finally:
+		frappe.flags.mute_emails = False
+		frappe.flags.in_demo_seed = False
+		frappe.set_user(user)
+	failed = frappe.parse_json(frappe.db.get_default(FAILED_KEY) or "[]")
+	return {"customers": dormant_summary(), "failed": [f for f in failed if f == "dormant customers"]}
 
 
 # =========================================================================== Projects (Pulse / ERPNext projects)

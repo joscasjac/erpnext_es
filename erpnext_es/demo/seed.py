@@ -440,6 +440,14 @@ def store_cc(store):
 	return name if frappe.db.exists("Cost Center", name) else cost_center()
 
 
+def wh_cc(warehouse, key="main"):
+	"""Cost center of a sale shipped from this warehouse: the store's (or Bodega y distribución), so store
+	reports never show a sale as "no store". Other companies keep their default cost center."""
+	if key != "main" or not warehouse:
+		return cost_center(key)
+	return store_cc(warehouse.rsplit(" - ", 1)[0])
+
+
 def sales_users():
 	return [u[0] for u in D.USERS[:2]] + [D.USERS[3][0]]
 
@@ -1018,10 +1026,10 @@ def _credit_sale(day, stock, r):
 	si.update_stock = 1
 	si.set_warehouse = warehouse
 	si.selling_price_list = PRICE_WHOLESALE
-	si.cost_center = cost_center(key)
+	si.cost_center = wh_cc(warehouse, key)
 	si.remarks = "Venta al crédito 30 días"
 	for code, qty in lines.items():
-		si.append("items", _sell_row(code, qty, warehouse, PRICE_WHOLESALE, day))
+		si.append("items", {**_sell_row(code, qty, warehouse, PRICE_WHOLESALE, day), "cost_center": si.cost_center})
 	si.set_missing_values()
 	_taxes(si, "Sales Taxes and Charges Template", True)
 	si.insert(ignore_permissions=True)
