@@ -245,6 +245,8 @@ def step_inventory_extras():
 	part("goods in transit", _transit)
 	part("material requests", _material_requests)
 	part("reorder levels", _reorder_levels)
+	part("Tienda Mixco reorder levels", _mixco_reorder_levels)
+	part("Tienda Mixco weekend rush", _mixco_rush)
 	part("batch, serial and valuation items", _tracked_items)
 
 
@@ -312,6 +314,118 @@ def _reorder_levels():
 		doc.append("reorder_levels", {"warehouse": wh("Tienda Zona 1"), "warehouse_reorder_level": item[6] * 6,
 			"warehouse_reorder_qty": item[6] * 8, "material_request_type": "Transfer"})
 		doc.save(ignore_permissions=True)
+
+
+# Items Tienda Mixco doesn't keep on a reorder level: big-ticket power tools and the 5-gallon
+# bucket are ordered by hand when a customer asks.
+MIXCO_HAND_ORDERED = {"FER-009", "FER-011", "FER-031"}
+# Rush order: Condominio Las Flores (Mixco) bought supplies for its rainy-season repairs at the store.
+MIXCO_RUSH = ["FER-035", "FER-036", "FER-038", "FER-017", "FER-030", "FER-020"]
+
+
+def mixco_levels(item):
+	"""(reorder level, reorder qty) at Tienda Mixco for a D.ITEMS row.
+
+	The weekly truck fills each store to max(weight x 12, 6) (seed._restock_stores). Mixco asks for
+	a transfer at 60% of that shelf target (a bit before the truck's own 50% trigger, as the store
+	sells out faster between trucks), and asks for enough to get back to the target."""
+	from math import ceil
+
+	target = max(item[6] * 12, 6)
+	level = ceil(target * 0.6)
+	return level, max(target - level + item[6] * 2, 4)
+
+
+def _mixco_reorder_levels():
+	from erpnext_es.demo.seed import items_by_code
+
+	store = wh("Tienda Mixco")
+	if not frappe.db.exists("Warehouse", store):
+		return
+	for code, item in items_by_code().items():
+		if code in MIXCO_HAND_ORDERED or not frappe.db.exists("Item", code):
+			continue
+		if frappe.db.exists("Item Reorder", {"parenttype": "Item", "parent": code, "warehouse": store}):
+			continue
+		level, qty = mixco_levels(item)
+		doc = frappe.get_doc("Item", code)
+		doc.append("reorder_levels", {"warehouse": store, "warehouse_reorder_level": level,
+			"warehouse_reorder_qty": qty, "material_request_type": "Transfer"})
+		doc.save(ignore_permissions=True)
+
+
+def _mixco_rush():
+	"""A real sale at Tienda Mixco that leaves a few construction items below their reorder level,
+	so the purchasing AI employee has something to ask the warehouse for (sold from what is on the shelf)."""
+	from frappe.utils import nowtime
+
+	from erpnext_es.demo.seed import items_by_code
+
+	if done_marker("mixco_rush"):
+		return
+	store = wh("Tienda Mixco")
+	customer = "Condominio Las Flores"
+	if not frappe.db.exists("Customer", customer):
+		customer = CF
+	items = items_by_code()
+	rows = []
+	for code in MIXCO_RUSH:
+		level, _qty = mixco_levels(items[code])
+		have = flt(frappe.db.get_value("Bin", {"item_code": code, "warehouse": store}, "actual_qty"))
+		keep = max(int(level * 0.4), 1)
+		if have > level and have - keep > 0:
+			rows.append((code, int(have - keep), _rate(code) or _rate(code, PRICE_RETAIL)))
+	if rows:
+		# posted now, after every stock movement there, so nothing later in the ledger can go negative
+		sell(customer, today(), rows, warehouse=store, price_list=PRICE_WHOLESALE, time=nowtime(),
+			cost_center=store_cc("Tienda Mixco"),
+			remarks="Compra para reparaciones de temporada de lluvias, recogida en Tienda Mixco")
+	mark("mixco_rush")
+
+
+def mixco_below_level():
+	"""Items at Tienda Mixco whose projected quantity is at or below their reorder level."""
+	store = wh("Tienda Mixco")
+	return frappe.db.sql(
+		"""select r.parent as item_code, r.warehouse_reorder_level as level, r.warehouse_reorder_qty as qty,
+			ifnull(b.projected_qty, 0) as projected_qty
+		from `tabItem Reorder` r
+		left join `tabBin` b on b.item_code = r.parent and b.warehouse = r.warehouse
+		where r.parenttype = 'Item' and r.warehouse = %s and ifnull(b.projected_qty, 0) <= r.warehouse_reorder_level
+		order by r.parent""",
+		store,
+		as_dict=True,
+	)
+
+
+@frappe.whitelist(methods=["POST"])
+def mixco_reorder():
+	"""Add Tienda Mixco's reorder levels (and the rush sale) on a site seeded before they existed.
+
+	Safe to run again. System Manager only, and only on demo sites (same guard as the seed):
+	    bench --site <site> execute erpnext_es.demo.extras.mixco_reorder
+	    POST /api/method/erpnext_es.demo.extras.mixco_reorder   (as Administrator)"""
+	from erpnext_es.demo.seed import _guard
+
+	frappe.only_for("System Manager")
+	_guard()
+	user = frappe.session.user
+	frappe.set_user("Administrator")
+	frappe.flags.mute_emails = True
+	frappe.flags.in_demo_seed = True
+	try:
+		part("Tienda Mixco reorder levels", _mixco_reorder_levels)
+		part("Tienda Mixco weekend rush", _mixco_rush)
+	finally:
+		frappe.flags.mute_emails = False
+		frappe.flags.in_demo_seed = False
+		frappe.set_user(user)
+	failed = frappe.parse_json(frappe.db.get_default(FAILED_KEY) or "[]")
+	return {
+		"levels": frappe.db.count("Item Reorder", {"parenttype": "Item", "warehouse": wh("Tienda Mixco")}),
+		"below_level": mixco_below_level(),
+		"failed": [f for f in failed if f.startswith("Tienda Mixco")],
+	}
 
 
 def _tracked_items():
