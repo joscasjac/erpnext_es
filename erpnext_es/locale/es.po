@@ -43503,7 +43503,7 @@ msgstr "debe estar entre 0 y 100"
 #. ERPNext: ""
 #: erpnext
 msgid "on"
-msgstr "el"
+msgstr "en"
 
 #. ERPNext: ""
 #: erpnext
@@ -48070,3 +48070,1967 @@ msgstr "actualizó {0}"
 msgid "{0} results found"
 msgstr "{0} resultados encontrados"
 
+#. Frappe CRM
+#. ERPNext: ""
+msgid "1 earlier message"
+msgstr "1 mensaje anterior"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "1 follow-up"
+msgstr "1 seguimiento"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "1 link"
+msgstr "1 enlace"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "1 more deal"
+msgstr "1 trato más"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "1 more lead"
+msgstr "1 cliente potencial más"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "1 more task"
+msgstr "1 tarea más"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "1 older conversation"
+msgstr "1 conversación antigua"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "1 older deal conversation"
+msgstr "1 conversación antigua de tratos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "1 older lead conversation"
+msgstr "1 conversación antigua de clientes potenciales"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "1 older task"
+msgstr "1 tarea antigua"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "1 reply waiting"
+msgstr "1 respuesta pendiente"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "1 thing needs you today"
+msgstr "1 asunto requiere tu atención hoy"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "A full web address, or a path in this site such as /crm/deals."
+msgstr "Una dirección web completa o una ruta de este sitio, como /crm/deals."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "A valid email is required."
+msgstr "Se requiere un correo electrónico válido."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "A valid submission ID is required."
+msgstr "Se requiere un ID de envío válido."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Add a label."
+msgstr "Agrega una etiqueta."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Add and manage your lead sources here."
+msgstr "Agrega y administra aquí tus fuentes de clientes potenciales."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Add dashboard"
+msgstr "Agregar tablero"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Add divider"
+msgstr "Agregar separador"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Add email..."
+msgstr "Agregar correo..."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Add mobile no..."
+msgstr "Agregar n.º de móvil..."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Add submenu"
+msgstr "Agregar submenú"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Add widgets to see what needs you next."
+msgstr "Agrega widgets para ver qué requiere tu atención."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Added a note"
+msgstr "Agregó una nota"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Added a task"
+msgstr "Agregó una tarea"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Agent default"
+msgstr "Diseño predeterminado de agentes"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "All categories"
+msgstr "Todas las categorías"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "An outgoing call counts as the SLA first response only if the answered call lasts at least this long. Ring time is excluded"
+msgstr "Una llamada saliente cuenta como primera respuesta del SLA solo si la llamada contestada dura al menos este tiempo. No se incluye el tiempo de timbrado"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Anything else?"
+msgstr "¿Algo más?"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "App menu"
+msgstr "Menú de la aplicación"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Approve all"
+msgstr "Aprobar todo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Ask a follow-up…"
+msgstr "Haz otra pregunta…"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Ask Flow"
+msgstr "Preguntar a Flow"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Ask Flow: {0}"
+msgstr "Preguntar a Flow: {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Ask Frappe to contact us about plans"
+msgstr "Pedir a Frappe que nos contacte sobre los planes"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Assign 1 lead with no owner"
+msgstr "Asignar 1 cliente potencial sin propietario"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Assign {0} leads with no owner"
+msgstr "Asignar {0} clientes potenciales sin propietario"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Assigned in the last 7 days · {0}"
+msgstr "Asignados en los últimos 7 días · {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "At least 8 characters. Mixing in numbers and symbols makes it stronger."
+msgstr "Al menos 8 caracteres. Si combinas números y símbolos, será más segura."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Average first response time, in red when an SLA was missed"
+msgstr "Tiempo promedio de primera respuesta, en rojo cuando se incumplió un SLA"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Awaiting reply"
+msgstr "Por responder"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Awaiting Reply Since"
+msgstr "Esperando respuesta desde"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Cannot delete: linked ERPNext Item {0} is referenced by a Quotation. Remove the reference or delete the Item in ERPNext first."
+msgstr "No se puede eliminar: una cotización hace referencia al artículo de ERPNext vinculado {0}. Quita la referencia o elimina primero el artículo en ERPNext."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Cannot rename: an unrelated {0} '{1}' already exists on the other side. Resolve manually first."
+msgstr "No se puede cambiar el nombre: ya existe un registro de {0} '{1}' no relacionado en el otro lado. Resuélvelo manualmente primero."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Changed owner"
+msgstr "Cambió el propietario"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Changes asked"
+msgstr "Cambios solicitados"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Choose the page CRM opens to."
+msgstr "Elige la página con la que se abre CRM."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Choose what shows in the menu under the CRM logo. Drag rows to reorder."
+msgstr "Elige qué se muestra en el menú debajo del logo de CRM. Arrastra las filas para reordenarlas."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Clear it when you're ready to add your own leads and deals."
+msgstr "Bórralos cuando quieras agregar tus propios clientes potenciales y tratos."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Clear sample data"
+msgstr "Borrar datos de ejemplo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Commented"
+msgstr "Comentó"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Communication Statuses"
+msgstr "Estados de comunicación"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Confirm password"
+msgstr "Confirmar contraseña"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Contact {0}"
+msgstr "Contactar a {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Contact {0} new leads"
+msgstr "Contactar a {0} clientes potenciales nuevos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not add the follow-up"
+msgstr "No se pudo agregar el seguimiento"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not clear sample data"
+msgstr "No se pudieron borrar los datos de ejemplo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not create the Frappe CRM custom fields on {0} automatically. If it is running the latest ERPNext, enable <b>Frappe CRM Data Synchronization</b> in its CRM Settings, Otherwise check the Error Log."
+msgstr "No se pudieron crear automáticamente los campos personalizados de Frappe CRM en {0}. Si usa la última versión de ERPNext, habilita <b>Sincronización de datos con Frappe CRM</b> en su Configuración de CRM; de lo contrario, revisa el registro de errores."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not customize the dashboard"
+msgstr "No se pudo personalizar el tablero"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not load the brief"
+msgstr "No se pudo cargar el resumen"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not make it the default account"
+msgstr "No se pudo establecer como cuenta predeterminada"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not reach Flow"
+msgstr "No se pudo conectar con Flow"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not reset the dashboard"
+msgstr "No se pudo restablecer el tablero"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not save feedback"
+msgstr "No se pudieron guardar los comentarios"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not save Home layout"
+msgstr "No se pudo guardar el diseño de Inicio"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not save your choice. Please try again."
+msgstr "No se pudo guardar tu elección. Inténtalo de nuevo."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not send your answer to Flow"
+msgstr "No se pudo enviar tu respuesta a Flow"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not send your feedback. Please try again."
+msgstr "No se pudieron enviar tus comentarios. Inténtalo de nuevo."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not set your password"
+msgstr "No se pudo guardar tu contraseña"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not update landing page"
+msgstr "No se pudo actualizar la página de inicio"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not update morning digest setting"
+msgstr "No se pudo actualizar la configuración del resumen matutino"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Could not update the follow-up"
+msgstr "No se pudo actualizar el seguimiento"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "CRM Insights Dashboard"
+msgstr "Tablero de Insights de CRM"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "CRM Portal Page"
+msgstr "Página del portal de CRM"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "CRM will show the default dashboard again. Your customized copy stays in Insights."
+msgstr "CRM volverá a mostrar el tablero predeterminado. Tu copia personalizada se conserva en Insights."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Customized"
+msgstr "Personalizado"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Customized From"
+msgstr "Personalizado a partir de"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Dashboard copied. Use Edit to change it."
+msgstr "Tablero copiado. Usa Editar para cambiarlo."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Dashboard {0} is not added to CRM"
+msgstr "El tablero {0} no está agregado a CRM"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Dashboards people can switch between on the Dashboard page. The starred one opens first."
+msgstr "Tableros entre los que se puede cambiar en la página Tablero. El marcado con estrella se abre primero."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Deal ID"
+msgstr "ID del trato"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Deal Statuses"
+msgstr "Estados de tratos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Deals created in"
+msgstr "Tratos creados:"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Dear {{ lead_name }}, \n\nThis is a reminder for the payment of {{ grand_total }}. \n\nThanks, \nFrappé"
+msgstr "Hola, {{ lead_name }}: \n\nTe recordamos el pago de {{ grand_total }}. \n\nGracias, \nFrappé"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Default dashboard"
+msgstr "Tablero predeterminado"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Default subject for new emails. You can still change it before sending."
+msgstr "Asunto predeterminado para los correos nuevos. Puedes cambiarlo antes de enviar."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Delete keeps its link. It moves to the top level, where the submenu was."
+msgstr "Al eliminarlo se conserva su enlace, que pasa al nivel superior, donde estaba el submenú."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Delete keeps its {0} links. They move to the top level, where the submenu was."
+msgstr "Al eliminarlo se conservan sus {0} enlaces, que pasan al nivel superior, donde estaba el submenú."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Descendants of (inclusive)"
+msgstr "Descendientes de (inclusive)"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Document does not exist"
+msgstr "El documento no existe"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Double-click to rename"
+msgstr "Haz doble clic para cambiar el nombre"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Draft a reply for the customer waiting on me"
+msgstr "Redacta una respuesta para el cliente que me está esperando"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Draft preview — only you can see this. Publish the form to make it public."
+msgstr "Vista previa del borrador: solo tú puedes verla. Publica el formulario para hacerlo público."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Draft replies for the {0} customers waiting on me"
+msgstr "Redacta respuestas para los {0} clientes que me están esperando"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Drag links under it in the list, or set Show in on a link to put it here."
+msgstr "Arrastra enlaces debajo de este submenú en la lista o elígelo en el campo Mostrar en de un enlace."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Drop a link here"
+msgstr "Suelta un enlace aquí"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Due at {0}"
+msgstr "Vence a las {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Due today"
+msgstr "Vence hoy"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "e.g. mastodon\\\\.social/@\\\\w+"
+msgstr "p. ej. mastodon\\\\.social/@\\\\w+"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Edit agent default"
+msgstr "Editar diseño predeterminado de agentes"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Edit link"
+msgstr "Editar enlace"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Edit manager default"
+msgstr "Editar diseño predeterminado de gerentes"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Edit submenu"
+msgstr "Editar submenú"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Email actions"
+msgstr "Acciones de correo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Email each sales user a summary of their follow-ups, replies, new assignments and tasks at about 8 AM their time"
+msgstr "Envía a cada usuario de ventas un correo con el resumen de sus seguimientos, respuestas, nuevas asignaciones y tareas alrededor de las 8 a. m. de su hora local"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Email each sales user their follow-ups, replies, new assignments and tasks at about 8 AM their time. Users can opt out in their profile"
+msgstr "Envía a cada usuario de ventas un correo con sus seguimientos, respuestas, nuevas asignaciones y tareas alrededor de las 8 a. m. de su hora local. Cada usuario puede desactivarlo en su perfil"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Empty, so not shown"
+msgstr "Vacío, no se muestra"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Enter a web address or a path, such as /crm."
+msgstr "Ingresa una dirección web o una ruta, como /crm."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Every item is hidden."
+msgstr "Todos los elementos están ocultos."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Every new lead and deal has an assignee."
+msgstr "Todos los clientes potenciales y tratos nuevos tienen un responsable."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Every open lead and deal has a next step."
+msgstr "Todos los clientes potenciales y tratos abiertos tienen un siguiente paso."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Expected deal value of open deals × the win probability of their stage."
+msgstr "Valor esperado de los tratos abiertos × la probabilidad de ganar de su etapa."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Expected revenue"
+msgstr "Ingresos esperados"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Failed to convert {0}"
+msgstr "No se pudo convertir {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Fields to group the list by, with the counts and totals shown for each group"
+msgstr "Campos por los que se agrupa la lista, con los conteos y totales que se muestran en cada grupo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "First response"
+msgstr "Primera respuesta"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Flow is not set up on this site"
+msgstr "Flow no está configurado en este sitio"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Flow is still answering"
+msgstr "Flow aún está respondiendo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Flow is waiting for your approval"
+msgstr "Flow espera tu aprobación"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Flow wants to make {0} changes"
+msgstr "Flow quiere hacer {0} cambios"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Flow wants to run code."
+msgstr "Flow quiere ejecutar código."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Flow · {0} s"
+msgstr "Flow · {0} s"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Follow up in"
+msgstr "Dar seguimiento en"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Follow up on: {0}"
+msgstr "Dar seguimiento a: {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Follow up with more options…"
+msgstr "Dar seguimiento con más opciones…"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Follow up with {0}"
+msgstr "Dar seguimiento a {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Follow-up added"
+msgstr "Seguimiento agregado"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Follow-up {0} on {1} {2} is due at {3}"
+msgstr "El seguimiento {0} del {1} {2} vence a las {3}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Follow-ups due"
+msgstr "Seguimientos pendientes"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "For you"
+msgstr "Para ti"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "From today's brief"
+msgstr "Del resumen de hoy"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Get your follow-ups, replies, new assignments and tasks by email at about 8 AM."
+msgstr "Recibe tus seguimientos, respuestas, nuevas asignaciones y tareas por correo alrededor de las 8 a. m."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Give a view name or a DocType"
+msgstr "Indica un nombre de vista o un DocType"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Group By Settings"
+msgstr "Configuración de agrupación"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Help improve Frappe CRM by sharing anonymous usage data"
+msgstr "Ayuda a mejorar Frappe CRM compartiendo datos de uso anónimos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Hi John, \n\nCan you please provide more details on this..."
+msgstr "Hola, Juan: \n\n¿Puedes darme más detalles sobre esto...?"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Hide password"
+msgstr "Ocultar contraseña"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Home layout is not valid JSON"
+msgstr "El diseño de Inicio no es un JSON válido"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Home layout must be a list of widgets"
+msgstr "El diseño de Inicio debe ser una lista de widgets"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Home widget {0} can only be set to Lead, Deal or Both"
+msgstr "El widget de Inicio {0} solo se puede configurar como Cliente potencial, Trato o Ambos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Home widget {0} can only compare last week, month or 3 months"
+msgstr "El widget de Inicio {0} solo puede comparar la última semana, el último mes o los últimos 3 meses"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Home widget {0} has an invalid position"
+msgstr "El widget de Inicio {0} tiene una posición no válida"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Home widget {0} has no data"
+msgstr "El widget de Inicio {0} no tiene datos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Home widget {0} has no such setting"
+msgstr "El widget de Inicio {0} no tiene esa configuración"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Home widget {0} has no tabs"
+msgstr "El widget de Inicio {0} no tiene pestañas"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Home widget {0} is added twice"
+msgstr "El widget de Inicio {0} está agregado dos veces"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Home widget {0} is only available to managers"
+msgstr "El widget de Inicio {0} solo está disponible para gerentes"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Home widget {0} is smaller than its minimum size"
+msgstr "El widget de Inicio {0} es más pequeño que su tamaño mínimo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "How did my pipeline do in {0}?"
+msgstr "¿Cómo le fue a mi embudo de ventas en {0}?"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Idle since"
+msgstr "Sin actividad desde"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Importing"
+msgstr "Importando"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "In 3 days"
+msgstr "En 3 días"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "in the last 3 months"
+msgstr "en los últimos 3 meses"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "in the last month"
+msgstr "en el último mes"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "in the last week"
+msgstr "en la última semana"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Industries"
+msgstr "Industrias"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Insights Dashboards"
+msgstr "Tableros de Insights"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Install Insights"
+msgstr "Instalar Insights"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Install Insights to build custom dashboards"
+msgstr "Instala Insights para crear tableros personalizados"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Interactions"
+msgstr "Interacciones"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Invalid team identity token."
+msgstr "Token de identidad del equipo no válido."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Invalid Twilio request signature"
+msgstr "Firma de solicitud de Twilio no válida"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Invites go out by email, and no email account is set up."
+msgstr "Las invitaciones se envían por correo y no hay ninguna cuenta de correo configurada."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Largest open deals"
+msgstr "Tratos abiertos más grandes"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Last 3 months"
+msgstr "Últimos 3 meses"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Last email from {0} on {1}"
+msgstr "Último correo de {0} el {1}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Last Inbound At"
+msgstr "Última comunicación entrante"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Last message on WhatsApp"
+msgstr "Último mensaje por WhatsApp"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Last modified"
+msgstr "Última modificación"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Last month"
+msgstr "Último mes"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Last Outbound At"
+msgstr "Última comunicación saliente"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Last week"
+msgstr "Última semana"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Lead ID"
+msgstr "ID del cliente potencial"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Lead owner"
+msgstr "Propietario del cliente potencial"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Lead Statuses"
+msgstr "Estados de clientes potenciales"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Leads & Deals"
+msgstr "Clientes potenciales y tratos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Leads and deals created in"
+msgstr "Clientes potenciales y tratos creados:"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Leads and deals created in the period, by how far they got"
+msgstr "Clientes potenciales y tratos creados en el período, según hasta dónde avanzaron"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Leads and deals you work on will show up here."
+msgstr "Los clientes potenciales y tratos en los que trabajes aparecerán aquí."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Leads created in"
+msgstr "Clientes potenciales creados:"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Leave this record out of follow-ups"
+msgstr "No usar este registro en las siguientes preguntas"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Links in {0}"
+msgstr "Enlaces en {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Logged a call"
+msgstr "Registró una llamada"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Loved the demo?"
+msgstr "¿Te gustó la demo?"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Manager default"
+msgstr "Diseño predeterminado de gerentes"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Mark as done"
+msgstr "Marcar como hecho"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Mark done"
+msgstr "Marcar como hecho"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Member"
+msgstr "Miembro"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Menu items"
+msgstr "Elementos del menú"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Minimum Call Duration for SLA Response (seconds)"
+msgstr "Duración mínima de la llamada para la respuesta del SLA (segundos)"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Morning digest email"
+msgstr "Correo con el resumen matutino"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "My deals"
+msgstr "Mis tratos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "My leads"
+msgstr "Mis clientes potenciales"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "My leads and deals"
+msgstr "Mis clientes potenciales y tratos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "My tasks"
+msgstr "Mis tareas"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Needs your approval"
+msgstr "Requiere tu aprobación"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "New replies and follow-ups will show up here."
+msgstr "Las nuevas respuestas y seguimientos aparecerán aquí."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "New {0}, newest first"
+msgstr "{0} nuevos, los más recientes primero"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Newly assigned to you"
+msgstr "Recién asignados a ti"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No Assignment Rules Found"
+msgstr "No se encontraron reglas de asignación"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No dashboards to show. Ask an admin to add one."
+msgstr "No hay tableros para mostrar. Pide uno a un administrador."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No default outgoing email account. Digests won't be sent."
+msgstr "No hay una cuenta de correo saliente predeterminada. Los resúmenes no se enviarán."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No Email Communications"
+msgstr "No hay correos electrónicos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No leads or deals in this period."
+msgstr "No hay clientes potenciales ni tratos en este período."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No next step"
+msgstr "Sin siguiente paso"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No notifications match these filters"
+msgstr "Ninguna notificación coincide con estos filtros"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No one is waiting on a reply from you."
+msgstr "Nadie espera una respuesta tuya."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No one is waiting on a reply from your team."
+msgstr "Nadie espera una respuesta de tu equipo."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No open deals with a value yet."
+msgstr "Aún no hay tratos abiertos con un valor."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No open tasks. You are all caught up."
+msgstr "No hay tareas abiertas. Estás al día."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No SLA due in this period"
+msgstr "Ningún SLA vence en este período"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No SLA Policies Found"
+msgstr "No se encontraron políticas de SLA"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No tasks outside your leads and deals."
+msgstr "No hay tareas fuera de tus clientes potenciales y tratos."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "No team activity in this period."
+msgstr "No hay actividad del equipo en este período."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Not used. A user's default view is the user default crm_default_view:<DocType>."
+msgstr "No se usa. La vista predeterminada de un usuario es el valor predeterminado de usuario crm_default_view:<DocType>."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Nothing due in the next 7 days."
+msgstr "Nada vence en los próximos 7 días."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Nothing due today. You are all caught up."
+msgstr "Nada vence hoy. Estás al día."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Nothing Here"
+msgstr "No hay nada aquí"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Nothing needs you today"
+msgstr "Nada requiere tu atención hoy"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Nothing new for you right now."
+msgstr "No hay nada nuevo para ti por ahora."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Nothing on Home yet"
+msgstr "Aún no hay nada en Inicio"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Notices"
+msgstr "Avisos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "old_value"
+msgstr "old_value"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Older items are waiting below if you have time."
+msgstr "Abajo hay asuntos más antiguos, por si tienes tiempo."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Older than 30 days, from today's brief"
+msgstr "Con más de 30 días, del resumen de hoy"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Oldest was due {0}"
+msgstr "El más antiguo venció el {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Only a dashboard shipped with an app can be customized"
+msgstr "Solo se puede personalizar un tablero incluido con una aplicación"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Only a Frappe Cloud trial can send feedback to Frappe."
+msgstr "Solo una prueba de Frappe Cloud puede enviar comentarios a Frappe."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Open CRM Home"
+msgstr "Abrir Inicio de CRM"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Open deal"
+msgstr "Trato abierto"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Open in Flow"
+msgstr "Abrir en Flow"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Open lead"
+msgstr "Cliente potencial abierto"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Open leads and deals"
+msgstr "Clientes potenciales y tratos abiertos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Open leads and deals nobody is assigned to"
+msgstr "Clientes potenciales y tratos abiertos sin asignar a nadie"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Open leads and deals with no follow-up and no activity in 7 days"
+msgstr "Clientes potenciales y tratos abiertos sin seguimiento ni actividad en 7 días"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Open tasks assigned to you, soonest first"
+msgstr "Tareas abiertas asignadas a ti, las más próximas primero"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Open {0} with no follow-up and no activity in 7 days"
+msgstr "{0} abiertos sin seguimiento ni actividad en 7 días"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Opening chat…"
+msgstr "Abriendo chat…"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Opens in a new tab"
+msgstr "Se abre en una pestaña nueva"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Organization does not match the CRM Deal"
+msgstr "La organización no coincide con la del trato de CRM"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Overdue and unassigned"
+msgstr "Vencidos y sin asignar"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Overdue follow-ups"
+msgstr "Seguimientos vencidos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Overdue since {0}"
+msgstr "Venció el {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Past SLA"
+msgstr "SLA vencido"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Pick all that apply."
+msgstr "Elige todas las opciones que correspondan."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Pick date…"
+msgstr "Elegir fecha…"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Plan a follow-up for {0}"
+msgstr "Planificar un seguimiento para {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Please enter valid exotel Account SID, API key & API token: {0}"
+msgstr "Ingresa un SID de cuenta, una clave de API y un token de API de Exotel válidos: {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Re: Pricing for 40 seats"
+msgstr "Re: Precios para 40 usuarios"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Reasons must be a list."
+msgstr "Los motivos deben ser una lista."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Reassign"
+msgstr "Reasignar"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "received {0}"
+msgstr "recibido {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Reminded For"
+msgstr "Recordatorio enviado para"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Remove divider"
+msgstr "Quitar separador"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Remove teammate {0}"
+msgstr "Quitar al compañero {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Replies waiting"
+msgstr "Respuestas pendientes"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Reply to {0}"
+msgstr "Responder a {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Reschedule"
+msgstr "Reprogramar"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Reset to built-in"
+msgstr "Restaurar diseño original"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Review code in Flow before it runs"
+msgstr "Revisa el código en Flow antes de que se ejecute"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Review in Flow"
+msgstr "Revisar en Flow"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Role defaults"
+msgstr "Diseños predeterminados por rol"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Row {0}: {1} can't go in {2}."
+msgstr "Fila {0}: {1} no puede ir en {2}."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Sales funnel"
+msgstr "Embudo de ventas"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Sales playbook"
+msgstr "Guía de ventas"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Saved to memory: Flow uses it in your chats."
+msgstr "Guardado en la memoria: Flow lo usa en tus chats."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Search by keyword"
+msgstr "Buscar por palabra clave"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Send to Flow"
+msgstr "Enviar a Flow"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Sent a WhatsApp message"
+msgstr "Envió un mensaje de WhatsApp"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Sent an email"
+msgstr "Envió un correo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Set one up"
+msgstr "Configurar una"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Set status to {0}"
+msgstr "Cambió el estado a {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Set your password"
+msgstr "Crea tu contraseña"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Show all {0}"
+msgstr "Mostrar los {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Show in"
+msgstr "Mostrar en"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Show password"
+msgstr "Mostrar contraseña"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Sign up now"
+msgstr "Registrarse ahora"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Skip this step"
+msgstr "Omitir este paso"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "SLA met on {0} of {1} ({2}%)"
+msgstr "SLA cumplido en {0} de {1} ({2}%)"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Someone from Frappe will reach out about plans."
+msgstr "Alguien de Frappe te contactará para hablar de los planes."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Submenu"
+msgstr "Submenú"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Summarise this week's pipeline"
+msgstr "Resume el embudo de ventas de esta semana"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Switch to dark mode"
+msgstr "Cambiar a modo oscuro"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Switch to light mode"
+msgstr "Cambiar a modo claro"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Task due {0}"
+msgstr "La tarea vence el {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Tasks due today"
+msgstr "Tareas que vencen hoy"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Team follow-ups past due in the last 30 days"
+msgstr "Seguimientos del equipo vencidos en los últimos 30 días"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Team replies waiting"
+msgstr "Respuestas pendientes del equipo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Team resources"
+msgstr "Recursos del equipo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Team workload"
+msgstr "Carga de trabajo del equipo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Team workload cannot filter {0} on {1}"
+msgstr "La carga de trabajo del equipo no puede filtrar {0} por {1}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Team workload filters must name a field and a value"
+msgstr "Los filtros de la carga de trabajo del equipo deben indicar un campo y un valor"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Tell Flow what to change…"
+msgstr "Dile a Flow qué cambiar…"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Tell Flow what you want to get done"
+msgstr "Dile a Flow qué quieres hacer"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Territories"
+msgstr "Territorios"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Thanks, Daniel"
+msgstr "Gracias, Daniel"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Thanks, that helps"
+msgstr "Gracias, eso nos ayuda"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "The brief can only show Lead, Deal or Both"
+msgstr "El resumen solo puede mostrar Cliente potencial, Trato o Ambos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "The brief does not show {0}"
+msgstr "El resumen no muestra {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "The CRM team reads every note."
+msgstr "El equipo de CRM lee todos los comentarios."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "The due date the assignee was last reminded of"
+msgstr "La fecha límite de la que se le recordó por última vez al responsable"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "The Name of a Submenu row, or help. Empty shows the link at the top level."
+msgstr "El Nombre de una fila de tipo Submenú, o help. Si está vacío, el enlace se muestra en el nivel superior."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "The team brief is only available to managers"
+msgstr "El resumen del equipo solo está disponible para gerentes"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "the top level"
+msgstr "el nivel superior"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "This app cannot connect to your CRM."
+msgstr "Esta aplicación no puede conectarse a tu CRM."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "This dashboard is already added"
+msgstr "Este tablero ya está agregado"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "This dashboard is not customized"
+msgstr "Este tablero no está personalizado"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "This email is already in the list"
+msgstr "Este correo ya está en la lista"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "This site does not take trial feedback."
+msgstr "Este sitio no recibe comentarios sobre la prueba."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "to send"
+msgstr "para enviar"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Today's brief"
+msgstr "Resumen de hoy"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Try Frappe CRM for free with a 14-day trial."
+msgstr "Prueba Frappe CRM gratis durante 14 días."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Turn on forecasting"
+msgstr "Activa el pronóstico"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Unknown brief list {0}"
+msgstr "Lista del resumen desconocida: {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Unknown brief tab {0}"
+msgstr "Pestaña del resumen desconocida: {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Unknown Home widget {0}"
+msgstr "Widget de Inicio desconocido: {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Unknown period {0}"
+msgstr "Período desconocido: {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Unknown role {0}"
+msgstr "Rol desconocido: {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Unknown tab {0}"
+msgstr "Pestaña desconocida: {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Upcoming"
+msgstr "Próximas"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Upgrade plan"
+msgstr "Mejorar plan"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Upgrade to a paid plan for uninterrupted services."
+msgstr "Cambia a un plan de pago para usar el servicio sin interrupciones."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "View 1 deal"
+msgstr "Ver 1 trato"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "View 1 lead"
+msgstr "Ver 1 cliente potencial"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "View deals"
+msgstr "Ver tratos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "View leads"
+msgstr "Ver clientes potenciales"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "View tasks"
+msgstr "Ver tareas"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "View team"
+msgstr "Ver equipo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "View {0} deals"
+msgstr "Ver {0} tratos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "View {0} has no DocType"
+msgstr "La vista {0} no tiene DocType"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "View {0} leads"
+msgstr "Ver {0} clientes potenciales"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Waiting for someone to take them"
+msgstr "Esperando a que alguien los tome"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Waiting since"
+msgstr "Esperando desde"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "We are rolling out to our sales team next month. Could you share pricing for 40 seats and whether onboarding is included?"
+msgstr "El próximo mes lo implementaremos con nuestro equipo de ventas. ¿Podrías compartir los precios para 40 usuarios e indicarnos si la capacitación inicial está incluida?"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "We'll email your Frappe Cloud account address."
+msgstr "Te escribiremos al correo de tu cuenta de Frappe Cloud."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "What do you want to get done? For example: draft replies for everyone waiting on me"
+msgstr "¿Qué quieres hacer? Por ejemplo: redacta respuestas para todos los que me están esperando"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "What do you want to get done? For example: who on my team needs help this week"
+msgstr "¿Qué quieres hacer? Por ejemplo: quién de mi equipo necesita ayuda esta semana"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "What should I work on first?"
+msgstr "¿En qué debería trabajar primero?"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "What would help you decide?"
+msgstr "¿Qué te ayudaría a decidir?"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Which deals have stalled?"
+msgstr "¿Qué tratos están estancados?"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Who on my team is behind on replies?"
+msgstr "¿Quién de mi equipo tiene respuestas atrasadas?"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Widget"
+msgstr "Widget"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Widgets will appear here once they are available."
+msgstr "Los widgets aparecerán aquí cuando estén disponibles."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Won by your team"
+msgstr "Ganado por tu equipo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "You are not allowed to invite {0}"
+msgstr "No tienes permiso para invitar a {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "You are signed in, but have no password yet. Set one so you can sign in again from any device."
+msgstr "Ya iniciaste sesión, pero aún no tienes contraseña. Crea una para poder volver a entrar desde cualquier dispositivo."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "You can turn off this email in CRM under Settings, Profile."
+msgstr "Puedes desactivar este correo en CRM, en Configuración, Perfil."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "You cannot see view {0}"
+msgstr "No puedes ver la vista {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "You do not have permission to access this document"
+msgstr "No tienes permiso para acceder a este documento"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "You're all caught up"
+msgstr "Estás al día"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Your biggest open deals by value"
+msgstr "Tus tratos abiertos más grandes por valor"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Your CRM has sample data"
+msgstr "Tu CRM tiene datos de ejemplo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Your CRM morning"
+msgstr "Tu mañana en CRM"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Your CRM morning: {0}"
+msgstr "Tu mañana en CRM: {0}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Your team has 1 thing that needs you today"
+msgstr "Tu equipo tiene 1 asunto que requiere tu atención hoy"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Your team has no follow-ups overdue in the last 30 days."
+msgstr "Tu equipo no tiene seguimientos vencidos en los últimos 30 días."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Your team has {0} things that need you today"
+msgstr "Tu equipo tiene {0} asuntos que requieren tu atención hoy"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "Your team has {0} things to look at."
+msgstr "Tu equipo tiene {0} asuntos por revisar."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} (Customized)"
+msgstr "{0} (Personalizado)"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} earlier messages"
+msgstr "{0} mensajes anteriores"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} feature"
+msgstr "{0} elemento"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} features"
+msgstr "{0} elementos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} follow-ups"
+msgstr "{0} seguimientos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} has 1 customer waiting over 2 days"
+msgstr "{0} tiene 1 cliente esperando desde hace más de 2 días"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} has 1 overdue follow-up"
+msgstr "{0} tiene 1 seguimiento vencido"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} has 1 record past response time"
+msgstr "{0} tiene 1 registro fuera del tiempo de respuesta"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} has none and {1} open"
+msgstr "{0} no tiene ninguno y lleva {1} abiertos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} has {1} customers waiting over 2 days"
+msgstr "{0} tiene {1} clientes esperando desde hace más de 2 días"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} has {1} overdue follow-ups"
+msgstr "{0} tiene {1} seguimientos vencidos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} has {1} records past response time"
+msgstr "{0} tiene {1} registros fuera del tiempo de respuesta"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} is not a field of {1}"
+msgstr "{0} no es un campo de {1}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} is waiting on a reply"
+msgstr "{0} espera una respuesta"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} is waiting on {1}"
+msgstr "{0} espera respuesta de {1}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} leads imported"
+msgstr "{0} clientes potenciales importados"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} more deals"
+msgstr "{0} tratos más"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} more leads"
+msgstr "{0} clientes potenciales más"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} more tasks"
+msgstr "{0} tareas más"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} older conversations"
+msgstr "{0} conversaciones antiguas"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} older deal conversations"
+msgstr "{0} conversaciones antiguas de tratos"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} older lead conversations"
+msgstr "{0} conversaciones antiguas de clientes potenciales"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} older tasks"
+msgstr "{0} tareas antiguas"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} replies waiting"
+msgstr "{0} respuestas pendientes"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} sent a WhatsApp message on {1} {2}"
+msgstr "{0} envió un mensaje de WhatsApp en el {1} {2}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} sent an email on {1} {2}"
+msgstr "{0} envió un correo en el {1} {2}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} things need you today"
+msgstr "{0} asuntos requieren tu atención hoy"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} to see expected revenue."
+msgstr "{0} para ver los ingresos esperados."
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} waiting on a reply from you"
+msgstr "{0} que esperan una respuesta tuya"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} whose last message has no reply from your team"
+msgstr "{0} cuyo último mensaje no tiene respuesta de tu equipo"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} wk"
+msgstr "{0} sem"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} you worked on or opened in the last 7 days"
+msgstr "{0} en los que trabajaste o que abriste en los últimos 7 días"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0} · no activity and no follow-up for {1}"
+msgstr "{0} · sin actividad ni seguimiento desde hace {1}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0}, due {1}"
+msgstr "{0}, vence el {1}"
+
+#. Frappe CRM
+#. ERPNext: ""
+msgid "{0}. Or ask Flow to get something done."
+msgstr "{0}. O pídele a Flow que haga algo por ti."
