@@ -50034,3 +50034,21 @@ msgstr "{0}, vence el {1}"
 #. ERPNext: ""
 msgid "{0}. Or ask Flow to get something done."
 msgstr "{0}. O pídele a Flow que haga algo por ti."
+
+msgid "Contacted"
+msgstr "Contactado"
+
+msgid "Demo/Making"
+msgstr "Demostración"
+
+msgid "Junk"
+msgstr "Descartado"
+
+msgid "Nurture"
+msgstr "En seguimiento"
+
+msgid "Proposal/Quotation"
+msgstr "Propuesta/cotización"
+
+msgid "Ready to Close"
+msgstr "Listo para cerrar"
